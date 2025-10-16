@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAIO 2026 Advanced Preparation: CV, NLP, & Logic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for code presentation (Dark Mode - Cooler!) */
+        .code-container {
+            background-color: #1f2937; /* Dark Slate Gray */
+            color: #f9fafb; /* Light Gray Text */
+            padding: 1rem;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.875rem;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        /* Highlighting key elements in the code */
+        .highlight-import { color: #818cf8; font-weight: bold; } /* Indigo for Imports */
+        .highlight-func { color: #38bdf8; font-weight: bold; } /* Sky Blue for Function/Class */
+        .highlight-attr { color: #facc15; font-weight: bold; } /* Yellow for Attribute/Method */
+        .highlight-comment { color: #6b7280; } /* Gray for Comments */
+        .highlight-str { color: #f87171; } /* Red for Strings */
+        .sub-topic-list {
+            padding-left: 1.25rem;
+            list-style-type: disc;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 p-8 text-white">
+
+<div class="max-w-6xl mx-auto bg-gray-800 shadow-2xl rounded-xl overflow-hidden">
+
+    <div class="p-8 bg-indigo-600 border-b-4 border-yellow-400">
+        <h1 class="text-4xl font-extrabold text-white text-center tracking-wider">
+            🧠 IAIO 2026: Advanced AI Topics & Toolset
+        </h1>
+        <p class="text-center text-indigo-200 mt-2">Mastering CV, NLP, and advanced ML with Python's best libraries.</p>
+    </div>
+
+    <div class="p-8">
+        <h2 class="text-2xl font-bold text-yellow-400 mb-4 border-b border-gray-600 pb-2">Full Curriculum Overview</h2>
+        <table class="w-full text-sm text-gray-300 rounded-lg overflow-hidden">
+            <thead class="text-xs text-gray-100 uppercase bg-indigo-900">
+                <tr>
+                    <th scope="col" class="py-3 px-4 border border-gray-700 w-1/3">
+                        Topic Category
+                    </th>
+                    <th scope="col" class="py-3 px-4 border border-gray-700 w-2/3">
+                        Expanded Sub-Topics
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="hover:bg-gray-700 border-b border-gray-700">
+                    <td class="py-3 px-4 font-semibold bg-gray-700 border border-gray-700 text-teal-400">Computer Vision (CV) 👁️</td>
+                    <td class="py-3 px-4 border border-gray-700">
+                        <ul class="sub-topic-list">
+                            <li>Image Preprocessing (Filters, Thresholding)</li>
+                            <li>Feature Detection (SIFT, SURF)</li>
+                            <li>Object Recognition/Detection (HOG, Basic CNNs)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="hover:bg-gray-700 border-b border-gray-700">
+                    <td class="py-3 px-4 font-semibold bg-gray-700 border border-gray-700 text-teal-400">NLP 💬</td>
+                    <td class="py-3 px-4 border border-gray-700">
+                        <ul class="sub-topic-list">
+                            <li>Tokenization, Lemmatization, Stopwords (NLTK)</li>
+                            <li>Bag-of-Words (BoW), TF-IDF</li>
+                            <li>Sentiment Analysis, Text Classification</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="hover:bg-gray-700 border-b border-gray-700">
+                    <td class="py-3 px-4 font-semibold bg-gray-700 border border-gray-700 text-teal-400">Advanced ML (sklearn)</td>
+                    <td class="py-3 px-4 border border-gray-700">
+                        <ul class="sub-topic-list">
+                            <li>**Classification:** SVM, Decision Trees, K-NN</li>
+                            <li>**Ensemble Methods:** Random Forest, Gradient Boosting (XGBoost/CatBoost theory)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="hover:bg-gray-700">
+                    <td class="py-3 px-4 font-semibold bg-gray-700 border border-gray-700 text-teal-400">Search & Logic 💡</td>
+                    <td class="py-3 px-4 border border-gray-700">
+                        <ul class="sub-topic-list">
+                            <li>**A\* Search** (Informed Search implementation)</li>
+                            <li>Resolution Theorem Proving (First-Order Logic)</li>
+                            <li>Constraint Satisfaction (N-Queens, Sudoku)</li>
+                        </ul>
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+    <div class="p-8 bg-gray-900 border-t border-gray-700">
+        <h2 class="text-2xl font-bold text-yellow-400 mb-6 border-b border-gray-700 pb-2">Complete IAIO 2026 Code Library</h2>
+
+        <!-- Data Preparation Section -->
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">1. Data Preparation</h3>
+        <p class="mb-2 text-gray-400">Essential preprocessing techniques for ML.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-import">import</span> pandas as pd
+<span class="highlight-import">from</span> sklearn.preprocessing <span class="highlight-import">import</span> StandardScaler, OneHotEncoder
+<span class="highlight-import">from</span> sklearn.impute <span class="highlight-import">import</span> SimpleImputer
+<span class="highlight-import">from</span> sklearn.model_selection <span class="highlight-import">import</span> train_test_split
+<span class="highlight-comment"># Handling missing values (fills NaN with column mean)</span>
+<span class="highlight-comment"># Used in data preprocessing before ML modeling</span>
+imputer = <span class="highlight-func">SimpleImputer</span>(strategy=<span class="highlight-str">'mean'</span>)
+X_imputed = <span class="highlight-attr">imputer.fit_transform</span>(X)
+<span class="highlight-comment"># Feature scaling (normalizes data to mean=0, std=1)</span>
+<span class="highlight-comment"># Essential for distance-based algorithms like SVM, KNN</span>
+scaler = <span class="highlight-func">StandardScaler</span>()
+X_scaled = <span class="highlight-attr">scaler.fit_transform</span>(X_imputed)
+<span class="highlight-comment"># Encoding categorical variables (creates binary columns for categories)</span>
+<span class="highlight-comment"># Used when categorical features can't be handled by algorithms directly</span>
+encoder = <span class="highlight-func">OneHotEncoder</span>()
+X_encoded = <span class="highlight-attr">encoder.fit_transform</span>(X_categorical)
+<span class="highlight-comment"># Train-test split (separates data for training vs evaluation)</span>
+<span class="highlight-comment"># Crucial for evaluating model performance on unseen data</span>
+X_train, X_test, y_train, y_test = <span class="highlight-func">train_test_split</span>(X, y, test_size=0.2, random_state=42)
+</code></pre>
+
+        <!-- Supervised Learning Section -->
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">2. Supervised Learning (Classification & Regression)</h3>
+        <p class="mb-2 text-gray-400">Key algorithms for prediction tasks.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-import">from</span> sklearn.linear_model <span class="highlight-import">import</span> LogisticRegression, LinearRegression
+<span class="highlight-import">from</span> sklearn.svm <span class="highlight-import">import</span> SVC, SVR
+<span class="highlight-import">from</span> sklearn.tree <span class="highlight-import">import</span> DecisionTreeClassifier, DecisionTreeRegressor
+<span class="highlight-import">from</span> sklearn.ensemble <span class="highlight-import">import</span> RandomForestClassifier, GradientBoostingRegressor
+<span class="highlight-comment"># Classification models</span>
+<span class="highlight-comment"># LogisticRegression: Binary/multiclass classification with probabilities</span>
+log_reg = <span class="highlight-func">LogisticRegression</span>()
+<span class="highlight-comment"># SVC: Powerful for complex decision boundaries using kernel trick</span>
+svm_clf = <span class="highlight-func">SVC</span>(kernel=<span class="highlight-str">'rbf'</span>, C=1.0)
+<span class="highlight-comment"># DecisionTree: Simple interpretable model prone to overfitting</span>
+dt_clf = <span class="highlight-func">DecisionTreeClassifier</span>(max_depth=5)
+<span class="highlight-comment"># RandomForest: Ensemble of trees, robust to overfitting</span>
+rf_clf = <span class="highlight-func">RandomForestClassifier</span>(n_estimators=100)
+<span class="highlight-comment"># Regression models</span>
+<span class="highlight-comment"># LinearRegression: Simple linear relationship modeling</span>
+lin_reg = <span class="highlight-func">LinearRegression</span>()
+<span class="highlight-comment"># SVR: Support vectors for regression with kernel flexibility</span>
+svm_reg = <span class="highlight-func">SVR</span>(kernel=<span class="highlight-str">'linear'</span>)
+<span class="highlight-comment"># DecisionTreeRegressor: Non-linear piecewise constant predictions</span>
+dt_reg = <span class="highlight-func">DecisionTreeRegressor</span>(max_depth=3)
+<span class="highlight-comment"># GradientBoosting: Sequential building of weak learners</span>
+gbr = <span class="highlight-func">GradientBoostingRegressor</span>(n_estimators=200)
+</code></pre>
+
+        <!-- Unsupervised Learning Section -->
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">3. Unsupervised Learning (Clustering & Dimensionality Reduction)</h3>
+        <p class="mb-2 text-gray-400">Finding patterns in unlabeled data.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-import">from</span> sklearn.cluster <span class="highlight-import">import</span> KMeans, DBSCAN, AgglomerativeClustering
+<span class="highlight-import">from</span> sklearn.decomposition <span class="highlight-import">import</span> PCA, TruncatedSVD
+<span class="highlight-import">from</span> sklearn.manifold <span class="highlight-import">import</span> TSNE
+<span class="highlight-comment"># Clustering algorithms</span>
+<span class="highlight-comment"># KMeans: Partitional clustering with spherical clusters</span>
+kmeans = <span class="highlight-func">KMeans</span>(n_clusters=3)
+<span class="highlight-comment"># DBSCAN: Density-based clustering for arbitrary shapes</span>
+dbscan = <span class="highlight-func">DBSCAN</span>(eps=0.5, min_samples=5)
+<span class="highlight-comment"># Agglomerative: Hierarchical bottom-up clustering</span>
+agg_clustering = <span class="highlight-func">AgglomerativeClustering</span>(n_clusters=4)
+<span class="highlight-comment"># Dimensionality reduction</span>
+<span class="highlight-comment"># PCA: Linear projection to maximize variance</span>
+pca = <span class="highlight-func">PCA</span>(n_components=2)
+<span class="highlight-comment"># TruncatedSVD: For sparse matrices (like text data)</span>
+svd = <span class="highlight-func">TruncatedSVD</span>(n_components=100)
+<span class="highlight-comment"># t-SNE: Non-linear for visualization of high-dim data</span>
+tsne = <span class="highlight-func">TSNE</span>(n_components=2)
+</code></pre>
+
+        <!-- Reinforcement Learning Section -->
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">4. Reinforcement Learning (MDPs & Q-Learning)</h3>
+        <p class="mb-2 text-gray-400">Key algorithms for sequential decision making.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-import">import</span> numpy as np
+
+<span class="highlight-comment"># Q-Learning implementation</span>
+<span class="highlight-func">def</span> <span class="highlight-func">q_learning</span>(env, num_episodes=1000, alpha=0.1, gamma=0.99, epsilon=0.1):
+    Q = np.zeros((env.observation_space.n, env.action_space.n))
+    
+    <span class="highlight-func">for</span> episode <span class="highlight-func">in</span> range(num_episodes):
+        state = env.reset()
+        done = False
+        
+        <span class="highlight-func">while</span> <span class="highlight-func">not</span> done:
+            <span class="highlight-func">if</span> np.random.random() < epsilon:
+                action = env.action_space.sample()
+            <span class="highlight-func">else</span>:
+                action = np.argmax(Q[state])
+            
+            next_state, reward, done, info = env.step(action)
+            
+            <span class="highlight-comment"># Q-value update</span>
+            Q[state, action] = Q[state, action] + alpha * (reward + gamma * np.max(Q[next_state]) - Q[state, action])
+            state = next_state
+            
+    <span class="highlight-func">return</span> Q
+</code></pre>
+
+        <!-- AI Search Section -->
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">5. AI Search Algorithms</h3>
+        <p class="mb-2 text-gray-400">Uninformed and informed search techniques.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-comment"># A* Search implementation</span>
+<span class="highlight-func">def</span> <span class="highlight-func">a_star_search</span>(start, goal, heuristic):
+    open_set = PriorityQueue()
+    open_set.put(start, 0)
+    came_from = {}
+    g_score = {node: float('inf') for node in graph}
+    g_score[start] = 0
+    
+    <span class="highlight-func">while</span> <span class="highlight-func">not</span> open_set.empty():
+        current = open_set.get()
+        
+        <span class="highlight-func">if</span> current == goal:
+            <span class="highlight-func">return</span> reconstruct_path(came_from, current)
+            
+        <span class="highlight-func">for</span> neighbor <span class="highlight-func">in</span> graph[current]:
+            tentative_g = g_score[current] + graph[current][neighbor]
+            
+            <span class="highlight-func">if</span> tentative_g < g_score[neighbor]:
+                came_from[neighbor] = current
+                g_score[neighbor] = tentative_g
+                f_score = g_score[neighbor] + heuristic(neighbor, goal)
+                open_set.put(neighbor, f_score)
+    
+    <span class="highlight-func">return</span> None
+</code></pre>
+
+        <!-- Logical Reasoning Section -->
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">6. Logical Reasoning & CSPs</h3>
+        <p class="mb-2 text-gray-400">Propositional logic and constraint satisfaction.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-comment"># Backtracking CSP solver</span>
+<span class="highlight-func">def</span> <span class="highlight-func">backtracking_search</span>(assignment, csp):
+    <span class="highlight-func">if</span> len(assignment) == len(csp.variables):
+        <span class="highlight-func">return</span> assignment
+        
+    var = select_unassigned_variable(csp, assignment)
+    
+    <span class="highlight-func">for</span> value <span class="highlight-func">in</span> order_domain_values(var, assignment, csp):
+        <span class="highlight-func">if</span> is_consistent(var, value, assignment, csp):
+            assignment[var] = value
+            result = backtracking_search(assignment, csp)
+            <span class="highlight-func">if</span> result <span class="highlight-func">is</span> <span class="highlight-func">not</span> None:
+                <span class="highlight-func">return</span> result
+            <span class="highlight-func">del</span> assignment[var]
+            
+    <span class="highlight-func">return</span> None
+</code></pre>
+
+        <!-- Evaluation Metrics Section -->
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">7. Model Evaluation & Metrics</h3>
+        <p class="mb-2 text-gray-400">Essential metrics for assessing model performance.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-import">from</span> sklearn.metrics <span class="highlight-import">import</span> (
+    accuracy_score, precision_score, recall_score, f1_score,
+    confusion_matrix, roc_auc_score, mean_squared_error, r2_score
+)
+
+<span class="highlight-comment"># Classification metrics</span>
+accuracy = <span class="highlight-func">accuracy_score</span>(y_true, y_pred)
+precision = <span class="highlight-func">precision_score</span>(y_true, y_pred, average=<span class="highlight-str">'macro'</span>)
+recall = <span class="highlight-func">recall_score</span>(y_true, y_pred, average=<span class="highlight-str">'weighted'</span>)
+f1 = <span class="highlight-func">f1_score</span>(y_true, y_pred, average=<span class="highlight-str">'micro'</span>)
+
+<span class="highlight-comment"># Regression metrics</span>
+mse = <span class="highlight-func">mean_squared_error</span>(y_true, y_pred)
+r2 = <span class="highlight-func">r2_score</span>(y_true, y_pred)
+</code></pre>
+
+        <!-- Recommender Systems Section -->
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">8. Recommender Systems</h3>
+        <p class="mb-2 text-gray-400">Collaborative and content-based filtering.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-import">from</span> surprise <span class="highlight-import">import</span> Dataset, KNNBasic, SVD
+<span class="highlight-import">from</span> sklearn.feature_extraction.text <span class="highlight-import">import</span> TfidfVectorizer
+<span class="highlight-import">from</span> sklearn.metrics.pairwise <span class="highlight-import">import</span> cosine_similarity
+
+<span class="highlight-comment"># Collaborative filtering</span>
+data = Dataset.load_builtin(<span class="highlight-str">'ml-100k'</span>)
+sim_options = {<span class="highlight-str">'name'</span>: <span class="highlight-str">'cosine'</span>, <span class="highlight-str">'user_based'</span>: False}
+knn = <span class="highlight-func">KNNBasic</span>(sim_options=sim_options)
+
+<span class="highlight-comment"># Matrix factorization</span>
+svd = <span class="highlight-func">SVD</span>(n_factors=100, n_epochs=20)
+
+<span class="highlight-comment"># Content-based filtering</span>
+tfidf = <span class="highlight-func">TfidfVectorizer</span>(stop_words=<span class="highlight-str">'english'</span>)
+tfidf_matrix = <span class="highlight-attr">tfidf.fit_transform</span>(movies[<span class="highlight-str">'description'</span>])
+cosine_sim = <span class="highlight-func">cosine_similarity</span>(tfidf_matrix, tfidf_matrix)
+</code></pre>
+<pre class="code-container">
+<code class="language-python">
+<span class="highlight-import">import</span> cv2 <span class="highlight-import">as</span> cv
+<span class="highlight-import">import</span> numpy as np
+
+<span class="highlight-comment"># --- Function: Canny Edge Detection (Core CV Technique) ---</span>
+<span class="highlight-func">def</span> <span class="highlight-func">detect_edges</span>(image_path):
+    <span class="highlight-comment"># Load image in grayscale</span>
+    img = <span class="highlight-func">cv.imread</span>(image_path, <span class="highlight-func">cv.IMREAD_GRAYSCALE</span>)
+    
+    <span class="highlight-comment"># Apply Gaussian Blur to smooth noise (Optional, but common)</span>
+    blurred = <span class="highlight-func">cv.GaussianBlur</span>(img, (<span class="highlight-str">5</span>, <span class="highlight-str">5</span>), <span class="highlight-str">0</span>)
+    
+    <span class="highlight-comment"># *** Necessary Highlighted Function (Edge Detection) ***</span>
+    edges = <span class="highlight-func">cv.Canny</span>(blurred, <span class="highlight-str">100</span>, <span class="highlight-str">200</span>)
+    
+    <span class="highlight-comment"># Note: cv.imshow() and cv.waitKey() needed to display the image.</span>
+    <span class="highlight-comment"># return edges</span>
+
+<span class="highlight-func">detect_edges</span>(<span class="highlight-str">'sample_image.jpg'</span>)
+</code></pre>
+
+        <div class="my-8 border-t border-gray-700 pt-8"></div>
+
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">2. NLP: Text Tokenization & Stemming (NLTK)</h3>
+        <p class="mb-2 text-gray-400">The foundation for all NLP tasks is breaking text down into meaningful parts.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-import">import</span> nltk
+<span class="highlight-func">from</span> nltk.stem <span class="highlight-func">import</span> PorterStemmer
+<span class="highlight-func">from</span> nltk.tokenize <span class="highlight-func">import</span> word_tokenize
+
+<span class="highlight-comment"># Download necessary NLTK components once:</span>
+<span class="highlight-comment"># nltk.download('punkt') </span>
+
+text = <span class="highlight-str">"Tokenizing, stemming, and learning are essential to the IAIO."</span>
+
+<span class="highlight-comment"># *** Necessary Highlighted Function (Tokenization) ***</span>
+words = <span class="highlight-func">word_tokenize</span>(text)
+
+stemmer = <span class="highlight-func">PorterStemmer</span>()
+stemmed_words = [<span class="highlight-attr">stemmer.stem</span>(w) <span class="highlight-func">for</span> w <span class="highlight-func">in</span> words]
+
+print(<span class="highlight-str">f"Original Words: {words}"</span>)
+print(<span class="highlight-str">f"Stemmed Words: {stemmed_words}"</span>)
+
+<span class="highlight-comment"># Highlighted Function for simplification (e.g., reduces 'learning' to 'learn')</span>
+<span class="highlight-attr">stemmer.stem</span>(<span class="highlight-str">'...'</span>)
+</code></pre>
+
+        <div class="my-8 border-t border-gray-700 pt-8"></div>
+
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">3. Advanced ML: K-Nearest Neighbors (K-NN) Classification</h3>
+        <p class="mb-2 text-gray-400">A non-parametric classification model relying on distance metrics (<code class="bg-gray-600 p-1 rounded">sklearn</code>).</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-func">from</span> sklearn.neighbors <span class="highlight-func">import</span> KNeighborsClassifier
+<span class="highlight-func">from</span> sklearn.datasets <span class="highlight-func">import</span> load_iris
+<span class="highlight-comment"># ... (Data X, y loaded and split)</span>
+
+<span class="highlight-comment"># K-NN model initialization (n_neighbors = K)</span>
+knn_model = <span class="highlight-func">KNeighborsClassifier</span>(n_neighbors=<span class="highlight-str">5</span>)
+
+<span class="highlight-comment"># Training is simple:</span>
+<span class="highlight-attr">knn_model.fit</span>(X_train, y_train)
+
+<span class="highlight-comment"># *** Necessary Highlighted Function (Prediction) ***</span>
+prediction = <span class="highlight-attr">knn_model.predict</span>(X_test)
+
+print(<span class="highlight-str">f"Accuracy: {knn_model.score(X_test, y_test):.4f}"</span>)
+
+<span class="highlight-comment"># Highlighted Function: Finds the K-nearest training points to classify a new point.</span>
+<span class="highlight-attr">knn_model.predict</span>(<span class="highlight-str">X_new</span>)
+</code></pre>
+        <!-- Kernel Methods Section -->
+        <h3 class="text-xl font-semibold text-teal-400 mb-3">9. Kernel Methods (SVM & Kernel Trick)</h3>
+        <p class="mb-2 text-gray-400">Non-linear classification with kernel functions.</p>
+        <pre class="code-container">
+<code class="language-python">
+<span class="highlight-import">from</span> sklearn.svm <span class="highlight-import">import</span> SVC
+<span class="highlight-import">from</span> sklearn.gaussian_process.kernels <span class="highlight-import">import</span> RBF, PolynomialKernel
+
+<span class="highlight-comment"># SVM with different kernels</span>
+linear_svm = <span class="highlight-func">SVC</span>(kernel=<span class="highlight-str">'linear'</span>, C=1.0)
+rbf_svm = <span class="highlight-func">SVC</span>(kernel=<span class="highlight-str">'rbf'</span>, gamma=<span class="highlight-str">'scale'</span>)
+poly_svm = <span class="highlight-func">SVC</span>(kernel=<span class="highlight-str">'poly'</span>, degree=3, coef0=1)
+
+<span class="highlight-comment"># Custom kernel function</span>
+<span class="highlight-func">def</span> <span class="highlight-func">custom_kernel</span>(X, Y):
+    <span class="highlight-func">return</span> np.dot(X, Y.T) ** 2
+    
+custom_svm = <span class="highlight-func">SVC</span>(kernel=custom_kernel)
+</code></pre>
+    </div>
+</div>
+
+<footer class="text-center text-gray-500 text-sm p-4">
+    &copy; 2024 Abdullah Zarif. All rights reserved.
+</footer>
+
+</body>
+</html>
